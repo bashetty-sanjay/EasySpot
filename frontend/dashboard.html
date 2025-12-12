@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Dashboard - Parking App</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <div class="dashboard-container">
+
+    <div class="nav">
+      <a href="index.html">Home</a>
+      <span>Role: <span id="roleSpan" class="badge"></span></span>
+      <button id="logoutBtn">Logout</button>
+    </div>
+
+    <h1>Parking Dashboard</h1>
+
+    <div class="grid">
+
+      <div class="card" id="slotSection">
+        <h2>Create Slot (Admin)</h2>
+        <form id="slotForm">
+          <label>Slot Number</label>
+          <input type="number" name="slotNumber" required>
+          <button type="submit">Add Slot</button>
+          <div id="slotMsg" class="message"></div>
+        </form>
+      </div>
+
+      <div class="card">
+        <h2>Book Slot</h2>
+        <form id="bookingForm">
+          <label>Vehicle Number</label>
+          <input type="text" name="vehicleNumber" required>
+
+          <label>Slot Number</label>
+          <input type="number" name="slotNumber" required>
+
+          <label>Start Time</label>
+          <input type="datetime-local" name="startTime" required>
+
+          <label>End Time</label>
+          <input type="datetime-local" name="endTime" required>
+
+          <button type="submit">Book Slot</button>
+          <div id="bookingMsg" class="message"></div>
+        </form>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:20px;">
+      <h2>Check Available Slots</h2>
+      <label>Start Time</label>
+      <input type="datetime-local" id="checkStart">
+      <label>End Time</label>
+      <input type="datetime-local" id="checkEnd">
+      <button id="checkBtn">Check Slots</button>
+      <div id="availableSlots" style="margin-top:10px;"></div>
+    </div>
+
+    <div class="grid" style="margin-top:30px;">
+      <div class="card">
+        <h2>All Slots</h2>
+        <div class="table-wrapper">
+          <table id="slotsTable">
+            <thead><tr><th>Slot</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Bookings</h2>
+        <div class="table-wrapper">
+          <table id="bookingsTable">
+            <thead>
+              <tr>
+                <th>User</th>
+                <th>Vehicle</th>
+                <th>Slot</th>
+                <th>Start</th>
+                <th>End</th>
+                <th>Price</th>
+                <th>Cancel</th>
+                <th>View</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+<!-- VIEW DETAILS MODAL -->
+<div id="detailsModal" class="modal">
+  <div class="modal-content">
+    <h2>Booking Details</h2>
+    <div id="detailsBody"></div>
+    <button class="close-btn" id="closeModalBtn">Close</button>
+  </div>
+</div>
+
+<script type="module">
+  import { initDashboardPage } from "./js/ui.js";
+  initDashboardPage();
+</script>
+
+</body>
+</html>
